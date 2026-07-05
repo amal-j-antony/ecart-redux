@@ -35,20 +35,20 @@ function Header() {
                                 textDecoration: "none",
                                 color: "white"
                             }}
-                            className='px-2 fs-3'
+                                className='px-2 fs-3'
                             >Home</Link>
 
 
                         </Nav>
-                        <Form className="d-flex gap-3">
-                            <Form.Control
-                                type="search"
-                                placeholder="Search"
-                                className="me-2"
-                                aria-label="Search"
-                            />
-                            <Link to={"/wishlist"} className='btn btn-outline-light d-flex gap-2'> <FaRegHeart className='text-danger' /> wishlist <span className='bg-white text-dark rounded  px-2'>{wishlistItems.length}</span> </Link>
-                            <Link to={"/cart"} className='btn btn-outline-light d-flex gap-2'> <IoCartSharp className='text-warning' /> Cart <span className='bg-white text-dark rounded  px-2' >{cartItems.length}</span> </Link>
+                        <Form className="d-flex flex-wrap gap-3">
+                            <div className='position-relative'>
+
+                                <input onChange={(e) => {
+                                    e.target.value == '' ? dispatch(getAllProducts()) : dispatch(searchProduct(e.target.value))
+                                }} type="text" placeholder='Search Products...' className='fs-3 px-5 h-100 form-control' />
+                            </div>
+                            <Link to={"/wishlist"} className='btn btn-outline-light d-flex align-items-center gap-2 fs-4'> <FaRegHeart className='text-danger' /> wishlist <span className='bg-white text-dark rounded  px-2'>{wishlistItems.length}</span> </Link>
+                            <Link to={"/cart"} className='btn btn-outline-light d-flex gap-2 align-items-center fs-4 '> <IoCartSharp className='text-warning' /> Cart <span className='bg-white text-dark rounded  px-2' >{cartItems.length}</span> </Link>
                         </Form>
                     </Navbar.Collapse>
                 </Container>

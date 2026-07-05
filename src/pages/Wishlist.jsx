@@ -26,7 +26,7 @@ function Wishlist() {
             userWishlist?.length > 0
               ?
               userWishlist?.map((item, index) => (
-                <div className="col-3">
+                <div className="col-lg-3">
                   <Card style={{ width: '100%' }}>
                     <Card.Img variant="top" src={item?.thumbnail} style={{
                       height: "20rem"

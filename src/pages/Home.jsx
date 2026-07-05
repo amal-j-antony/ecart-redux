@@ -31,7 +31,7 @@ function Home() {
           <div className="row p-4">
             {
               allProducts.map((item, index) => (
-                <div key={item.id} className="col-3 p-4">
+                <div key={item.id} className="col-lg-3 p-4">
                   <Card style={{ width: '100%' }}>
                     <Card.Img variant="top" src={item.thumbnail} style={{
                       height: "20rem"
